@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <title>صيانة هايبرد - Hybrid Pro</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(135deg, #00bfff 60%, #39ff14 100%);
+      color: #222;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 60px 20px 120px 20px;
+    }
+
+    header {
+      width: 100%;
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    header h1 {
+      font-size: 4rem;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 2px;
+      text-shadow:
+        0 0 8px rgba(255, 255, 255, 0.8),
+        0 0 20px rgba(0, 191, 255, 0.8),
+        0 0 30px rgba(57, 255, 20, 0.8);
+      user-select: none;
+      line-height: 1.1;
+    }
+
+    .content {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 40px 30px;
+      max-width: 650px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+      text-align: right;
+    }
+
+    .content p {
+      font-size: 1.3rem;
+      margin-bottom: 30px;
+      line-height: 1.6;
+      font-weight: 600;
+      color: #222;
+    }
+
+    .services-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .service-item {
+      background: linear-gradient(135deg, #00bfff, #39ff14);
+      color: white;
+      border-radius: 14px;
+      padding: 15px 25px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      box-shadow: 0 5px 15px rgba(0, 191, 255, 0.5);
+      font-weight: 700;
+      font-size: 1.13rem;
+      user-select: none;
+      transition: background 0.3s ease;
+    }
+
+    .service-item:hover {
+      background: linear-gradient(135deg, #39ff14, #00bfff);
+      cursor: default;
+    }
+
+    .service-icon {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      stroke: white;
+      stroke-width: 2.8;
+      fill: none;
+    }
+
+    .footer {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 35px;
+      background: rgba(0, 0, 0, 0.12);
+      border-radius: 30px;
+      padding: 12px 28px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+    }
+
+    .btn-contact {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: white;
+      padding: 14px 26px;
+      border-radius: 40px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: all 0.3s ease-in-out;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .btn-contact .icon-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #39ff14, #00bfff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 12px rgba(0,191,255,0.6), 0 4px 20px rgba(57,255,20,0.7);
+      flex-shrink: 0;
+    }
+
+    .btn-contact.whatsapp .icon-circle {
+      background: linear-gradient(135deg, #13bc45, #00b015);
+      box-shadow: 0 2px 12px rgba(19,188,69,0.7), 0 4px 20px rgba(0,176,21,0.8);
+    }
+    .btn-contact.phone .icon-circle {
+      background: linear-gradient(135deg, #00bfff, #0079ff);
+      box-shadow: 0 2px 12px rgba(0,191,255,0.8), 0 4px 20px rgba(0,120,255,0.9);
+    }
+
+    .btn-contact:hover {
+      filter: brightness(1.15);
+      box-shadow: 0 6px 22px rgba(0,191,255,0.9), 0 8px 34px rgba(57,255,20,0.9);
+      text-decoration: none;
+      color: white;
+    }
+
+    .btn-contact:hover.phone {
+      box-shadow: 0 6px 22px rgba(0,120,255,0.95), 0 8px 38px rgba(0,191,255,1);
+    }
+
+    /* Icons in white */
+    .btn-contact svg,
+    .service-icon {
+      stroke: white;
+      stroke-width: 2.8;
+      fill: none;
+    }
+
+    @media (max-width: 670px) {
+      body {
+        padding: 30px 16px 150px 16px;
+      }
+      header h1 {
+        font-size: 2.8rem;
+      }
+      .content {
+        padding: 32px 20px;
+        max-width: 90vw;
+      }
+      .btn-contact {
+        padding: 12px 22px;
+        font-size: 1.05rem;
+      }
+      .btn-contact .icon-circle {
+        width: 44px;
+        height: 44px;
+      }
+      .btn-contact svg,
+      .service-icon {
+        width: 28px;
+        height: 28px;
+        stroke-width: 2.4;
+      }
+      .service-item {
+        font-size: 1rem;
+        padding: 12px 20px;
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+<body dir="rtl">
+  <header>
+    <h1>صيانة هايبرد - Hybrid Pro</h1>
+  </header>
+
+  <div class="content">
+    <p>
+      مرحبًا بكم في <strong>صيانة هايبرد</strong>، مركز الخدمة والصيانة المتخصص في كافة أنواع سيارات الهايبرد باستخدام أحدث التقنيات وأعلى معايير الجودة.
+    </p>
+
+    <div class="services-list">
+      <div class="service-item">
+        <svg class="service-icon" viewBox="0 0 24 24">
+          <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2z" />
+          <path d="M16 14l-4-4-4 4" />
+        </svg>
+        فحص شامل للسيارات الهايبرد
+      </div>
+
+      <div class="service-item">
+        <svg class="service-icon" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M8 12h8" />
+        </svg>
+        صيانة وتبديل بطاريات الهايبرد
+      </div>
+
+      <div class="service-item">
+        <svg class="service-icon" viewBox="0 0 24 24">
+          <rect x="4" y="4" width="16" height="16" rx="2" ry="2"/>
+          <path d="M12 8v8" />
+          <path d="M8 12h8" />
+        </svg>
+        برمجة الأنظمة الإلكترونية للسيارات
+      </div>
+
+      <div class="service-item">
+        <svg class="service-icon" viewBox="0 0 24 24">
+          <path d="M5 12h14" />
+          <path d="M12 5v14" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+        صيانة دورية لتحسين الأداء وزيادة عمر السيارة
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <a href="https://wa.me/رقم_واتساب_المحل" target="_blank" class="btn-contact whatsapp" aria-label="راسلنا على واتساب">
+      <span class="icon-circle" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382a2.71 2.71 0 01-1.897-1.901 4.345 4.345 0 01.423-2.341 1.25 1.25 0 00-1.22-1.627 4.395 4.395 0 00-3.264 1.588 3.63 3.63 0 00-1.236 2.528c0 1.644 1.34 3.153 3 3.5a1.55 1.55 0 001.696-.982c.244-.7.352-1.132.352-1.132z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      راسلنا واتساب
+    </a>
+    <a href="tel:+971522878122" class="btn-contact phone" aria-label="+971 52 287 8122" target="_blank">
+      <span class="icon-circle" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92V21a1 1 0 01-1.15.99 19.88 19.88 0 01-8.44-2.71 19.5 19.5 0 01-6-6 19.88 19.88 0 01-2.7-8.45A1 1 0 013 3h4.07a1 1 0 011 .75c.21.87.65 2.25 1.5 3.5a1 1 0 01-.23 1.2l-1.27 1.27a16.83 16.83 0 006 6l1.27-1.27a1 1 0 011.2-.23c1.25.85 2.63 1.29 3.5 1.5a1 1 0 01.75 1z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      اتصل بنا الآن
+    </a>
+  </div>
+</body>
+</html>
